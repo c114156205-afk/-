@@ -19,6 +19,11 @@ def main():
     summary_df = analyzer.query_summary_from_db()
     print("\n--- SQL 查詢分析結果 ---")
     print(summary_df)
+    summary_df.to_csv(
+    "data/ptt_summary.csv",
+    index=False,
+    encoding="utf-8-sig"
+)
 
     # 4. 視覺化圖表輸出
     plot_ptt_topic_distribution(summary_df, output_dir="output")
